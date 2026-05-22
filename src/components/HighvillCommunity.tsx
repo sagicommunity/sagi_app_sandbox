@@ -117,7 +117,6 @@ const TABS: { key: Tab; label: string; icon: typeof ShoppingBag }[] = [
   { key: 'news',   label: 'Новости',  icon: Newspaper   },
 ];
 
-const MARKET_TAB = { label: 'Маркет', icon: Store };
 
 export function HighvillCommunity() {
   const [tab, setTab]             = useState<Tab>('offers');

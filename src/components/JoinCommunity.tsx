@@ -1,4 +1,4 @@
-import { ChevronLeft, HelpCircle, QrCode, Check, Loader2, Search, X, MapPin, Tag } from 'lucide-react';
+﻿import { ChevronLeft, HelpCircle, QrCode, Check, Loader2, Search, X, MapPin, Tag } from 'lucide-react';
 import { Link } from 'react-router';
 import { useLanguage } from '../context/LanguageContext';
 import { BusinessLogo } from './BusinessLogo';
@@ -142,14 +142,14 @@ export function JoinCommunity() {
           <div>
             <div className="flex items-center gap-1.5 text-xs text-muted-foreground mb-2">
               <MapPin className="w-3.5 h-3.5" />
-              <span>City</span>
+              <span>{t('cityLabel')}</span>
             </div>
             <div className="flex gap-2 overflow-x-auto scrollbar-hide pb-0.5">
               <button
                 onClick={() => setFilterCity(null)}
                 className={`shrink-0 px-3 py-1.5 rounded-full text-xs font-medium border transition-all ${filterCity === null ? 'bg-[#10b981] text-white border-[#10b981]' : 'bg-transparent text-muted-foreground border-border hover:border-[#10b981]/50'}`}
               >
-                All
+                {t('all')}
               </button>
               {CITIES.map(city => (
                 <button
@@ -167,14 +167,14 @@ export function JoinCommunity() {
           <div>
             <div className="flex items-center gap-1.5 text-xs text-muted-foreground mb-2">
               <Tag className="w-3.5 h-3.5" />
-              <span>Interests</span>
+              <span>{t('interestsLabel')}</span>
             </div>
             <div className="flex gap-2 overflow-x-auto scrollbar-hide pb-0.5">
               <button
                 onClick={() => setFilterInterest(null)}
                 className={`shrink-0 px-3 py-1.5 rounded-full text-xs font-medium border transition-all ${filterInterest === null ? 'bg-[#10b981] text-white border-[#10b981]' : 'bg-transparent text-muted-foreground border-border hover:border-[#10b981]/50'}`}
               >
-                All
+                {t('all')}
               </button>
               {INTERESTS.map(interest => (
                 <button
@@ -192,16 +192,16 @@ export function JoinCommunity() {
         {/* Community list */}
         <div>
           <div className="flex items-center justify-between mb-3">
-            <h2 className="text-muted-foreground text-sm">{visibleCommunities.length} communities</h2>
+            <h2 className="text-muted-foreground text-sm">{visibleCommunities.length} {t('communitiesCountLabel')}</h2>
             {(filterCity || filterInterest) && (
               <button onClick={() => { setFilterCity(null); setFilterInterest(null); }} className="text-xs text-[#10b981] flex items-center gap-1">
-                <X className="w-3 h-3" /> Clear filters
+                <X className="w-3 h-3" /> {t('clearFilters')}
               </button>
             )}
           </div>
           <div className="space-y-3">
             {visibleCommunities.length === 0 && (
-              <p className="text-sm text-muted-foreground text-center py-8">No communities match your filters</p>
+              <p className="text-sm text-muted-foreground text-center py-8">{t('noCommunitiesMatch')}</p>
             )}
             {visibleCommunities.map((community) => {
               const isJoined = joinedCommunities.includes(community.id);

@@ -1,4 +1,5 @@
-import { useState, useEffect, useRef, useCallback } from 'react';
+﻿import { useState, useEffect, useRef, useCallback } from 'react';
+import { useLanguage } from '../context/LanguageContext';
 import { useSearchParams } from 'react-router';
 import * as topojson from 'topojson-client';
 import type { Topology, GeometryCollection } from 'topojson-specification';
@@ -471,6 +472,7 @@ function GraphView({ onSelectPerson, activeCommunity, onCommunityChange, activeC
   activeCity: string | null;
   onCityChange: (city: string | null) => void;
 }) {
+  const { t } = useLanguage();
   const svgRef = useRef<SVGSVGElement>(null);
   const nodeGroupRef = useRef<d3.Selection<SVGGElement, Person, SVGGElement, unknown> | null>(null);
   const linkGroupRef = useRef<d3.Selection<SVGLineElement, GraphLink, SVGGElement, unknown> | null>(null);
@@ -745,7 +747,7 @@ function GraphView({ onSelectPerson, activeCommunity, onCommunityChange, activeC
             <Search className="w-4 h-4 shrink-0" style={{ color: '#10b981' }} />
             <input
               type="text"
-              placeholder="Search people..."
+              placeholder={t('searchPeople')}
               value={graphSearch}
               onChange={e => setGraphSearch(e.target.value)}
               className="bg-transparent text-xs text-white placeholder:text-white/35 outline-none w-full"
@@ -768,7 +770,7 @@ function GraphView({ onSelectPerson, activeCommunity, onCommunityChange, activeC
               : { background: 'rgba(6,13,24,0.75)', color: 'rgba(255,255,255,0.5)', borderColor: 'rgba(16,185,129,0.3)', backdropFilter: 'blur(8px)' }
             }
           >
-            All
+            {t('all')}
           </button>
           {MY_COMMUNITIES.map(c => (
             <button
@@ -797,7 +799,7 @@ function GraphView({ onSelectPerson, activeCommunity, onCommunityChange, activeC
                 : { background: 'rgba(6,13,24,0.75)', color: 'rgba(255,255,255,0.4)', borderColor: 'rgba(16,185,129,0.2)', backdropFilter: 'blur(8px)' }
               }
             >
-              {city === null ? '📍 All cities' : `📍 ${city}`}
+              {city === null ? `📍 ${t('allCitiesFilter')}` : `📍 ${city}`}
             </button>
           ))}
         </div>
@@ -805,7 +807,7 @@ function GraphView({ onSelectPerson, activeCommunity, onCommunityChange, activeC
 
       {/* Hint */}
       <p className="absolute bottom-3 left-0 right-0 text-center text-[10px] pointer-events-none" style={{ color: 'rgba(255,255,255,0.2)' }}>
-        Drag globe to rotate · tap node to view profile
+        {t('dragGlobeHint')}
       </p>
     </div>
   );
@@ -878,6 +880,7 @@ export const PERSON_SCHEDULE: Record<string, { title: string; date: string; date
 
 // ─── Main Page ────────────────────────────────────────────────────────────────
 export function NetworkPage() {
+  const { t } = useLanguage();
   const [searchParams] = useSearchParams();
   const [view, setView] = useState<'list' | 'graph'>('list');
   const [search, setSearch] = useState('');
@@ -917,8 +920,8 @@ export function NetworkPage() {
         <div className="px-4 py-4">
           <div className="flex items-center justify-between mb-3">
             <div>
-              <h1 className="text-xl font-bold text-foreground">Network</h1>
-              <p className="text-xs text-muted-foreground mt-0.5">People you can reach</p>
+              <h1 className="text-xl font-bold text-foreground">{t('network')}</h1>
+              <p className="text-xs text-muted-foreground mt-0.5">{t('peopleYouCanReach')}</p>
             </div>
             <div className="flex items-center gap-2">
               {/* Toggle pill */}
@@ -932,7 +935,7 @@ export function NetworkPage() {
                   }`}
                 >
                   <LayoutList className="w-3.5 h-3.5" />
-                  List
+                  {t('list')}
                 </button>
                 <button
                   onClick={() => setView('graph')}
@@ -943,7 +946,7 @@ export function NetworkPage() {
                   }`}
                 >
                   <Share2 className="w-3.5 h-3.5" />
-                  Graph
+                  {t('graph')}
                 </button>
               </div>
             </div>
@@ -956,7 +959,7 @@ export function NetworkPage() {
                 <Search className="w-4 h-4 text-muted-foreground shrink-0" />
                 <input
                   type="text"
-                  placeholder="Search by name, role or skill..."
+                  placeholder={t('searchPeople')}
                   value={search}
                   onChange={e => setSearch(e.target.value)}
                   className="bg-transparent text-sm text-foreground placeholder:text-muted-foreground outline-none w-full"
@@ -978,7 +981,7 @@ export function NetworkPage() {
                       : 'bg-transparent text-muted-foreground border-border hover:border-[#10b981]/50'
                   }`}
                 >
-                  All
+                  {t('all')}
                 </button>
                 {MY_COMMUNITIES.map(c => (
                   <button
@@ -1007,7 +1010,7 @@ export function NetworkPage() {
                           : 'text-muted-foreground'
                       }`}
                     >
-                      Все участники
+                      {t('allMembers')}
                     </button>
                     <button
                       onClick={() => setMemberFilter('friends')}
@@ -1017,7 +1020,7 @@ export function NetworkPage() {
                           : 'text-muted-foreground'
                       }`}
                     >
-                      Мои connections
+                      {t('myConnections')}
                     </button>
                   </div>
                 </div>
@@ -1047,7 +1050,7 @@ export function NetworkPage() {
                     }`}
                   >
                     <MapPin className="w-3 h-3" />
-                    {city ?? 'All cities'}
+                    {city ?? t('allCitiesFilter')}
                   </button>
                 ))}
               </div>
@@ -1067,7 +1070,7 @@ export function NetworkPage() {
       {view === 'list' && (
         <div className="px-4 py-4 space-y-3">
           {filtered.length === 0 && (
-            <div className="text-center py-16 text-muted-foreground text-sm">No members found</div>
+            <div className="text-center py-16 text-muted-foreground text-sm">{t('noMembersFound')}</div>
           )}
           {filtered.map(person => (
             <button
@@ -1116,7 +1119,7 @@ export function NetworkPage() {
                         : { background: person.color, color: '#fff' }
                     }
                   >
-                    {connected.has(person.id) ? '⏳ Pending' : '+ Connect'}
+                    {connected.has(person.id) ? `⏳ ${t('pending')}` : t('connect')}
                   </button>
                 </div>
               </div>

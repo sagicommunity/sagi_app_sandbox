@@ -1,5 +1,5 @@
 ﻿import { useState } from 'react';
-import { ChevronRight, ChevronDown, Moon, Sun, Bell, HelpCircle, Languages, UserPlus, ArrowLeftRight, LogOut, User as UserIcon, Users, MapPin, Network, X, Settings } from 'lucide-react';
+import { ChevronRight, ChevronDown, Moon, Sun, Bell, HelpCircle, Languages, UserPlus, ArrowLeftRight, LogOut, User as UserIcon, Users, MapPin, Network, X, Settings, Ticket } from 'lucide-react';
 
 const MemberQR = ({ className }: { className?: string }) => (
   <svg viewBox="0 0 80 80" className={className}>
@@ -39,6 +39,7 @@ import { useTheme } from '../context/ThemeContext';
 import { useLanguage } from '../context/LanguageContext';
 import sagiLogo from '../assets/sagi-logo.png';
 import { useAuth } from '../context/AuthContext';
+import { useWallet } from '../context/WalletContext';
 import { RoleSwitcherModal } from './RoleSwitcherModal';
 import { ContactsModal } from './ContactsModal';
 import { MyCalendar } from './MyCalendar';
@@ -48,6 +49,7 @@ export function Profile() {
   const { theme, toggleTheme } = useTheme();
   const { language, t } = useLanguage();
   const { logout } = useAuth();
+  const { openWallet } = useWallet();
   const [showSwitcher, setShowSwitcher] = useState(false);
   const [showSettings, setShowSettings] = useState(false);
   const [showContacts, setShowContacts] = useState(false);
@@ -121,7 +123,7 @@ export function Profile() {
           </div>
         </div>
 
-        {/* Digital card вЂ” premium */}
+        {/* Digital card вЂ" premium */}
         <div
           onClick={() => setShowMemberQR(true)}
           className="relative rounded-3xl overflow-hidden shadow-2xl mb-4 w-full text-left active:scale-[0.98] transition-transform cursor-pointer select-none"
@@ -147,7 +149,7 @@ export function Profile() {
             <div className="flex gap-3">
               {/* Left: member code, name, stats */}
               <div className="flex-1 flex flex-col justify-between gap-1.5">
-                {/* Member code вЂ” single line */}
+                {/* Member code вЂ" single line */}
                 <p className="font-mono text-xs tracking-[0.22em] text-[#2a2e3a]/80 whitespace-nowrap">042718</p>
 
                 {/* Name */}
@@ -168,7 +170,7 @@ export function Profile() {
 
               {/* Right: QR on top, barcode beneath */}
               <div className="flex flex-col items-center gap-1.5 -mt-7">
-                {/* QR code вЂ” separate tap target */}
+                {/* QR code вЂ" separate tap target */}
                 <button
                   onClick={e => { e.stopPropagation(); setShowMemberQR(true); }}
                   className="bg-white rounded-xl p-1.5 shadow-lg active:scale-95 transition-transform"
@@ -190,13 +192,13 @@ export function Profile() {
             {/* Tap hint */}
             <div className="flex items-center justify-center gap-1 mt-2 pb-0.5 opacity-35">
               <ChevronDown className="w-3 h-3 text-[#1a1e2a]" />
-              <span className="text-[9px] tracking-widest uppercase text-[#1a1e2a]">Show QR</span>
+              <span className="text-[9px] tracking-widest uppercase text-[#1a1e2a]">{t('showQr')}</span>
               <ChevronDown className="w-3 h-3 text-[#1a1e2a]" />
             </div>
           </div>
         </div>
 
-        {/* Connections / Contacts / Communities вЂ” 2 per row */}
+        {/* Connections / Contacts / Communities вЂ" 2 per row */}
         <div className="grid grid-cols-3 gap-3 mb-6">
           <button
             onClick={() => setShowConnections(true)}
@@ -208,9 +210,7 @@ export function Profile() {
               </div>
               <span className="text-base font-bold text-[#10b981]">42</span>
             </div>
-            <span className="text-sm font-medium text-foreground">
-              {language === 'kk' ? 'Р‘Р°Р№Р»Р°РЅС‹СЃС‚Р°СЂ' : language === 'ru' ? 'РљРѕРЅС‚Р°РєС‚С‹' : 'Connections'}
-            </span>
+            <span className="text-sm font-medium text-foreground">{t('connections')}</span>
           </button>
 
           <button
@@ -223,7 +223,7 @@ export function Profile() {
               </div>
               <span className="text-base font-bold text-[#10b981]">14</span>
             </div>
-            <span className="text-sm font-medium text-foreground">Contacts</span>
+            <span className="text-sm font-medium text-foreground">{t('contacts')}</span>
           </button>
 
           <Link
@@ -240,6 +240,20 @@ export function Profile() {
           </Link>
         </div>
 
+        {/* Offers */}
+        <button
+          onClick={() => openWallet('community')}
+          className="w-full flex items-center gap-3 bg-card border border-border rounded-2xl p-4 mb-4 hover:border-[#10b981]/50 transition-colors"
+        >
+          <div className="w-9 h-9 rounded-xl bg-[#10b981]/10 flex items-center justify-center shrink-0">
+            <Ticket className="w-5 h-5 text-[#10b981]" />
+          </div>
+          <span className="flex-1 font-medium text-left">
+            {t('offers')}
+          </span>
+          <ChevronRight className="w-5 h-5 text-muted-foreground" />
+        </button>
+
         {/* Calendar */}
         <div className="mb-6">
           <MyCalendar />
@@ -254,7 +268,7 @@ export function Profile() {
             <Settings className="w-5 h-5 text-[#10b981]" />
           </div>
           <span className="flex-1 font-medium text-left">
-            {language === 'kk' ? 'Р‘Р°РїС‚Р°СѓР»Р°СЂ' : language === 'ru' ? 'РќР°СЃС‚СЂРѕР№РєРё' : 'Settings'}
+            {t('settings')}
           </span>
           <ChevronRight className="w-5 h-5 text-muted-foreground" />
         </button>
@@ -281,7 +295,7 @@ export function Profile() {
           <div className="relative bg-card rounded-t-3xl pb-8 z-10 w-full max-w-md" onClick={e => e.stopPropagation()}>
             <div className="flex items-center justify-between px-5 pt-5 pb-3">
               <h2 className="text-lg font-bold">
-                {language === 'kk' ? 'Р‘Р°РїС‚Р°СѓР»Р°СЂ' : language === 'ru' ? 'РќР°СЃС‚СЂРѕР№РєРё' : 'Settings'}
+                {t('settings')}
               </h2>
               <button onClick={() => setShowSettings(false)} className="w-8 h-8 rounded-full bg-input-background flex items-center justify-center">
                 <X className="w-4 h-4 text-muted-foreground" />
@@ -342,7 +356,7 @@ export function Profile() {
                   {theme === 'dark' ? <Sun className="w-4 h-4 text-[#10b981]" /> : <Moon className="w-4 h-4 text-[#10b981]" />}
                 </div>
                 <span className="flex-1 text-sm text-left">
-                  {theme === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
+                  {theme === 'dark' ? t('switchToLight') : t('switchToDark')}
                 </span>
               </button>
             </div>

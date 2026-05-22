@@ -1,4 +1,4 @@
-import { Home, Network, User } from 'lucide-react';
+﻿import { Home, Network, User } from 'lucide-react';
 import { Link, useLocation } from 'react-router';
 import { useLanguage } from '../context/LanguageContext';
 
@@ -35,7 +35,7 @@ export function UserBottomNavigation() {
           }`}
         >
           <Network className="w-6 h-6" />
-          <span className="text-xs">Network</span>
+          <span className="text-xs">{t('network')}</span>
         </Link>
 
         <Link
